@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* EV Dashboard Dark Theme */
+    --background: 0 0% 10.2%; /* #1a1a1a */
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 12.5%; /* Slightly lighter than bg for cards */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 12.5%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Green accent system */
+    --primary: 122 39% 49%; /* #4CAF50 */
+    --primary-foreground: 0 0% 10.2%;
+    
+    --ev-green: 122 39% 49%; /* #4CAF50 */
+    --ev-green-bright: 122 45% 55%; /* Brighter green */
+    --ev-green-dim: 122 35% 40%; /* Dimmer green */
+    --ev-green-glow: 122 39% 49% / 0.3; /* Green with transparency */
+
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 122 39% 49%;
+    --accent-foreground: 0 0% 10.2%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 16%;
+    --ring: 122 39% 49%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(0 0% 14%));
+    --gradient-green: linear-gradient(135deg, hsl(var(--ev-green)), hsl(var(--ev-green-bright)));
+    --gradient-charging: linear-gradient(90deg, hsl(var(--ev-green)), hsl(var(--ev-green-bright)));
+    
+    /* Shadows */
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-green-glow: 0 0 20px hsl(var(--ev-green-glow));
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .dark {
+    /* Dark mode variables - same as light for this dark-first design */
+    --background: 0 0% 10.2%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 12.5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 122 39% 49%;
+    --primary-foreground: 0 0% 10.2%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 122 39% 49%;
+    --accent-foreground: 0 0% 10.2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 16%;
+    --ring: 122 39% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .ev-card {
+    @apply bg-card border border-border rounded-xl p-6;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .ev-card:hover {
+    @apply border-primary/50;
+    box-shadow: var(--shadow-card), var(--shadow-green-glow);
+    transform: translateY(-2px);
+  }
+  
+  .ev-metric-value {
+    @apply text-2xl font-bold text-primary;
+    text-shadow: 0 0 10px hsl(var(--ev-green-glow));
+  }
+  
+  .ev-metric-label {
+    @apply text-sm text-muted-foreground uppercase tracking-wide;
+  }
+  
+  .ev-charging-pulse {
+    animation: pulse-green 2s infinite;
+  }
+  
+  @keyframes pulse-green {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 hsl(var(--ev-green) / 0.7);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 0 10px hsl(var(--ev-green) / 0);
+    }
+  }
+  
+  .ev-grid {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
